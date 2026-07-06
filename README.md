@@ -1,12 +1,18 @@
 # RequestsLog
 
+[ภาษาไทย](#ภาษาไทย) | [English](#english)
+
+---
+
+## ภาษาไทย
+
 Robot Framework library สำหรับยิง HTTP request (ครอบ `requests` อีกที) พร้อมสร้าง log
 เป็นการ์ด HTML ที่อ่านง่าย แสดง request/response headers, body (JSON syntax highlight),
 คำสั่ง curl ที่สร้างให้อัตโนมัติ, สถานะ, และเวลาที่ใช้ในการเรียกแต่ละ request
 
 รองรับ keyword: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`
 
-## สิ่งที่ต้องมีก่อนติดตั้ง
+### สิ่งที่ต้องมีก่อนติดตั้ง
 
 - Python 3.8 ขึ้นไป
 - pip
@@ -14,7 +20,7 @@ Robot Framework library สำหรับยิง HTTP request (ครอบ `
 เมื่อติดตั้งผ่าน pip แพ็กเกจ `robotframework` และ `requests` จะถูกติดตั้งให้อัตโนมัติ
 (เป็น dependency ของ RequestsLog)
 
-## การติดตั้ง
+### การติดตั้ง
 
 แพ็กเกจถูก publish ขึ้น PyPI แล้วในชื่อ `robotframework-requests-log`
 ติดตั้งได้โดยตรงด้วยคำสั่ง:
@@ -29,7 +35,7 @@ pip install robotframework-requests-log
 python -m pip show robotframework-requests-log
 ```
 
-## การใช้งาน
+### การใช้งาน
 
 Import library เข้าไฟล์ `.robot`:
 
@@ -62,7 +68,7 @@ POST Request พร้อม JSON Body
 (GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS) รวมถึงการใช้ `params`, `headers`,
 `timeout`, `expected_status` และ `msg`
 
-### พารามิเตอร์หลักของแต่ละ keyword
+#### พารามิเตอร์หลักของแต่ละ keyword
 
 - `url` — URL ปลายทาง (จำเป็น)
 - `params` — query string เป็น dictionary
@@ -77,7 +83,7 @@ POST Request พร้อม JSON Body
 ทุก keyword คืนค่าเป็น `requests.Response` object ตามปกติ และจะบันทึก log การ์ด HTML
 ลงใน log ของ Robot Framework โดยอัตโนมัติทุกครั้งที่เรียก
 
-## ตัวอย่างหน้าตา log
+### ตัวอย่างหน้าตา log
 
 **GET**
 ![ตัวอย่าง log ของ GET request](images/get-example.png)
@@ -93,3 +99,103 @@ POST Request พร้อม JSON Body
 
 **DELETE**
 ![ตัวอย่าง log ของ DELETE request](images/delete-example.png)
+
+---
+
+## English
+
+Robot Framework library for making HTTP requests (a wrapper around `requests`) that
+automatically generates readable HTML log cards showing request/response headers, body
+(with JSON syntax highlighting), an auto-generated curl command, status, and the time
+taken for each request.
+
+Supported keywords: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`
+
+### Prerequisites
+
+- Python 3.8 or higher
+- pip
+
+Installing via pip will automatically install the `robotframework` and `requests`
+packages (dependencies of RequestsLog).
+
+### Installation
+
+The package is published on PyPI as `robotframework-requests-log`.
+Install it directly with:
+
+```bash
+pip install robotframework-requests-log
+```
+
+Verify the installation:
+
+```bash
+python -m pip show robotframework-requests-log
+```
+
+### Usage
+
+Import the library in your `.robot` file:
+
+```robotframework
+*** Settings ***
+Library    RequestsLog
+```
+
+Example keyword usage:
+
+```robotframework
+*** Settings ***
+Library    RequestsLog
+
+*** Variables ***
+${BASE_URL}    https://jsonplaceholder.typicode.com
+
+*** Test Cases ***
+Basic GET Request
+    ${response}=    GET    ${BASE_URL}/posts/1    expected_status=200
+    Should Not Be Empty    ${response.json()}[title]
+
+POST Request With JSON Body
+    ${body}=    Create Dictionary    title=hello    body=world    userId=1
+    ${response}=    POST    ${BASE_URL}/posts    json=${body}    expected_status=201
+    Should Be Equal As Strings    ${response.json()}[title]    hello
+```
+
+See more examples in [`example.robot`](example.robot), which covers every keyword
+(GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS) including the use of `params`, `headers`,
+`timeout`, `expected_status`, and `msg`.
+
+#### Main parameters for each keyword
+
+- `url` — target URL (required)
+- `params` — query string as a dictionary
+- `data` / `json` — request body (for POST/PUT/PATCH)
+- `headers` — headers as a dictionary
+- `timeout` — timeout in seconds (default 30)
+- `verify` — whether to verify the SSL certificate (default True)
+- `expected_status` — the expected status code; raises `AssertionError` if it doesn't
+  match (pass `any` or `anything` to accept any status code; if not specified,
+  `requests`' `raise_for_status()` is used instead)
+- `msg` — custom error message when `expected_status` doesn't match
+
+Every keyword returns a normal `requests.Response` object, and automatically logs an
+HTML card to the Robot Framework log each time it's called.
+
+### Log preview
+
+**GET**
+![GET request log example](images/get-example.png)
+
+**POST**
+![POST request log example](images/post-example.png)
+
+**PUT**
+![PUT request log example](images/put-example.png)
+
+**PATCH**
+![PATCH request log example](images/patch-example.png)
+
+**DELETE**
+![DELETE request log example](images/delete-example.png)
