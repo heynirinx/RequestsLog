@@ -10,7 +10,14 @@ Robot Framework library สำหรับยิง HTTP request (ครอบ `
 เป็นการ์ด HTML ที่อ่านง่าย แสดง request/response headers, body (JSON syntax highlight),
 คำสั่ง curl ที่สร้างให้อัตโนมัติ, สถานะ, และเวลาที่ใช้ในการเรียกแต่ละ request
 
-รองรับ keyword: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`
+รองรับ keyword: `Send Request GET`, `Send Request POST`, `Send Request PUT`,
+`Send Request PATCH`, `Send Request DELETE`, `Send Request HEAD`, `Send Request OPTIONS`
+
+> **หมายเหตุ (v1.2.0):** ชื่อ keyword เปลี่ยนจาก `GET`/`POST`/... เป็น
+> `Send Request GET`/`Send Request POST`/... เพื่อไม่ให้ชนกับ
+> [RequestsLibrary](https://github.com/MarketSquare/robotframework-requests)
+> ที่ใช้ชื่อ `GET`/`POST` เปล่า ๆ ทำให้ import สองไลบรารีพร้อมกันได้
+> ถ้าอัปเกรดจาก 1.1.0 ต้องเติม `Send Request ` นำหน้าทุก keyword ในเทสเดิม
 
 ### สิ่งที่ต้องมีก่อนติดตั้ง
 
@@ -55,12 +62,12 @@ ${BASE_URL}    https://jsonplaceholder.typicode.com
 
 *** Test Cases ***
 GET Request พื้นฐาน
-    ${response}=    GET    ${BASE_URL}/posts/1    expected_status=200
+    ${response}=    Send Request GET    ${BASE_URL}/posts/1    expected_status=200
     Should Not Be Empty    ${response.json()}[title]
 
 POST Request พร้อม JSON Body
     ${body}=    Create Dictionary    title=hello    body=world    userId=1
-    ${response}=    POST    ${BASE_URL}/posts    json=${body}    expected_status=201
+    ${response}=    Send Request POST    ${BASE_URL}/posts    json=${body}    expected_status=201
     Should Be Equal As Strings    ${response.json()}[title]    hello
 ```
 
@@ -109,7 +116,15 @@ automatically generates readable HTML log cards showing request/response headers
 (with JSON syntax highlighting), an auto-generated curl command, status, and the time
 taken for each request.
 
-Supported keywords: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`
+Supported keywords: `Send Request GET`, `Send Request POST`, `Send Request PUT`,
+`Send Request PATCH`, `Send Request DELETE`, `Send Request HEAD`, `Send Request OPTIONS`
+
+> **Note (v1.2.0):** keywords were renamed from `GET`/`POST`/... to
+> `Send Request GET`/`Send Request POST`/... so they no longer clash with
+> [RequestsLibrary](https://github.com/MarketSquare/robotframework-requests),
+> which defines bare `GET`/`POST` keywords — both libraries can now be imported
+> into the same suite. Upgrading from 1.1.0 requires prefixing every call with
+> `Send Request `.
 
 ### Prerequisites
 
@@ -154,12 +169,12 @@ ${BASE_URL}    https://jsonplaceholder.typicode.com
 
 *** Test Cases ***
 Basic GET Request
-    ${response}=    GET    ${BASE_URL}/posts/1    expected_status=200
+    ${response}=    Send Request GET    ${BASE_URL}/posts/1    expected_status=200
     Should Not Be Empty    ${response.json()}[title]
 
 POST Request With JSON Body
     ${body}=    Create Dictionary    title=hello    body=world    userId=1
-    ${response}=    POST    ${BASE_URL}/posts    json=${body}    expected_status=201
+    ${response}=    Send Request POST    ${BASE_URL}/posts    json=${body}    expected_status=201
     Should Be Equal As Strings    ${response.json()}[title]    hello
 ```
 

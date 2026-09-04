@@ -32,49 +32,49 @@ class RequestsLog:
 
     # ── Public keywords ────────────────────────────────────────────────────
 
-    @keyword
+    @keyword(name='Send Request GET')
     def GET(self, url, params=None, headers=None, timeout=30, verify=True,
             expected_status=None, msg=None, **kwargs):
         return self._make_request('GET', url, params=params, headers=headers,
                                   timeout=timeout, verify=verify,
                                   expected_status=expected_status, msg=msg, **kwargs)
 
-    @keyword
+    @keyword(name='Send Request POST')
     def POST(self, url, data=None, json=None, params=None, headers=None,
              timeout=30, verify=True, expected_status=None, msg=None, **kwargs):
         return self._make_request('POST', url, data=data, json=json, params=params,
                                   headers=headers, timeout=timeout, verify=verify,
                                   expected_status=expected_status, msg=msg, **kwargs)
 
-    @keyword
+    @keyword(name='Send Request PUT')
     def PUT(self, url, data=None, json=None, params=None, headers=None,
             timeout=30, verify=True, expected_status=None, msg=None, **kwargs):
         return self._make_request('PUT', url, data=data, json=json, params=params,
                                   headers=headers, timeout=timeout, verify=verify,
                                   expected_status=expected_status, msg=msg, **kwargs)
 
-    @keyword
+    @keyword(name='Send Request PATCH')
     def PATCH(self, url, data=None, json=None, params=None, headers=None,
               timeout=30, verify=True, expected_status=None, msg=None, **kwargs):
         return self._make_request('PATCH', url, data=data, json=json, params=params,
                                   headers=headers, timeout=timeout, verify=verify,
                                   expected_status=expected_status, msg=msg, **kwargs)
 
-    @keyword
+    @keyword(name='Send Request DELETE')
     def DELETE(self, url, params=None, headers=None, timeout=30, verify=True,
                expected_status=None, msg=None, **kwargs):
         return self._make_request('DELETE', url, params=params, headers=headers,
                                   timeout=timeout, verify=verify,
                                   expected_status=expected_status, msg=msg, **kwargs)
 
-    @keyword
+    @keyword(name='Send Request HEAD')
     def HEAD(self, url, params=None, headers=None, timeout=30, verify=True,
              expected_status=None, msg=None, **kwargs):
         return self._make_request('HEAD', url, params=params, headers=headers,
                                   timeout=timeout, verify=verify,
                                   expected_status=expected_status, msg=msg, **kwargs)
 
-    @keyword
+    @keyword(name='Send Request OPTIONS')
     def OPTIONS(self, url, params=None, headers=None, timeout=30, verify=True,
                 expected_status=None, msg=None, **kwargs):
         return self._make_request('OPTIONS', url, params=params, headers=headers,
