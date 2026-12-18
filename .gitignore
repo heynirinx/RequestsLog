@@ -9,3 +9,6 @@ results/
 log.html
 report.html
 output.xml
+
+# secrets
+.pypirc

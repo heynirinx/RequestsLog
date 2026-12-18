@@ -93,19 +93,19 @@ POST Request พร้อม JSON Body
 ### ตัวอย่างหน้าตา log
 
 **GET**
-![ตัวอย่าง log ของ GET request](images/get-example.png)
+![ตัวอย่าง log ของ GET request](https://raw.githubusercontent.com/heynirinx/RequestsLog/main/images/get-example.png)
 
 **POST**
-![ตัวอย่าง log ของ POST request](images/post-example.png)
+![ตัวอย่าง log ของ POST request](https://raw.githubusercontent.com/heynirinx/RequestsLog/main/images/post-example.png)
 
 **PUT**
-![ตัวอย่าง log ของ PUT request](images/put-example.png)
+![ตัวอย่าง log ของ PUT request](https://raw.githubusercontent.com/heynirinx/RequestsLog/main/images/put-example.png)
 
 **PATCH**
-![ตัวอย่าง log ของ PATCH request](images/patch-example.png)
+![ตัวอย่าง log ของ PATCH request](https://raw.githubusercontent.com/heynirinx/RequestsLog/main/images/patch-example.png)
 
 **DELETE**
-![ตัวอย่าง log ของ DELETE request](images/delete-example.png)
+![ตัวอย่าง log ของ DELETE request](https://raw.githubusercontent.com/heynirinx/RequestsLog/main/images/delete-example.png)
 
 ---
 
@@ -201,16 +201,16 @@ HTML card to the Robot Framework log each time it's called.
 ### Log preview
 
 **GET**
-![GET request log example](images/get-example.png)
+![GET request log example](https://raw.githubusercontent.com/heynirinx/RequestsLog/main/images/get-example.png)
 
 **POST**
-![POST request log example](images/post-example.png)
+![POST request log example](https://raw.githubusercontent.com/heynirinx/RequestsLog/main/images/post-example.png)
 
 **PUT**
-![PUT request log example](images/put-example.png)
+![PUT request log example](https://raw.githubusercontent.com/heynirinx/RequestsLog/main/images/put-example.png)
 
 **PATCH**
-![PATCH request log example](images/patch-example.png)
+![PATCH request log example](https://raw.githubusercontent.com/heynirinx/RequestsLog/main/images/patch-example.png)
 
 **DELETE**
-![DELETE request log example](images/delete-example.png)
+![DELETE request log example](https://raw.githubusercontent.com/heynirinx/RequestsLog/main/images/delete-example.png)
